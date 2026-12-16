@@ -1,0 +1,82 @@
+"""R-Shortz hourly poster, run by GitHub Actions.
+
+Each run posts the next episode from queue.json that isn't posted or held,
+as PUBLIC, then records it in state.json. One episode per run.
+Sign-in comes from the repo secret YOUTUBE_AUTH (one line of JSON with
+client_id, client_secret and refresh_token), never from this file.
+"""
+import datetime, json, os, re, sys, tempfile
+import requests
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
+
+QUEUE_URL = "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/queue.json"
+STATE = "state.json"
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+
+
+def tags_of(raw):
+    parts = [t.strip().lstrip("#") for t in re.split(r"[,\s]+", raw or "") if t.strip()]
+    out, total = [], 0
+    for t in parts:
+        if total + len(t) + 2 > 450:
+            break
+        out.append(t); total += len(t) + 2
+    return out
+
+
+def sign_in():
+    auth = json.loads(os.environ["YOUTUBE_AUTH"])
+    creds = Credentials(None, refresh_token=auth["refresh_token"],
+                        token_uri="https://oauth2.googleapis.com/token",
+                        client_id=auth["client_id"], client_secret=auth["client_secret"],
+                        scopes=SCOPES)
+    creds.refresh(Request())
+    return creds
+
+
+def main():
+    state = json.load(open(STATE))
+    posted, held = state["posted"], set(state.get("held", []))
+    youtube = build("youtube", "v3", credentials=sign_in(), cache_discovery=False)
+    print("Signed in to YouTube.")
+
+    data = requests.get(QUEUE_URL, timeout=60).json()
+    eps = data["episodes"] if isinstance(data, dict) else data
+    waiting = sorted((e for e in eps if e["key"] not in posted and e["key"] not in held),
+                     key=lambda e: e.get("order", 0))
+    if not waiting:
+        print("Nothing waiting to post.")
+        return
+    ep = waiting[0]
+    key = ep["key"]
+    print(f"{key}: downloading {ep['videoUrl']}")
+    path = os.path.join(tempfile.gettempdir(), f"{key}.mp4")
+    with requests.get(ep["videoUrl"], stream=True, timeout=300) as r:
+        r.raise_for_status()
+        with open(path, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    body = {"snippet": {"title": ep["title"][:100], "description": ep.get("description", ""),
+                        "tags": tags_of(ep.get("tags", "")), "categoryId": "24"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    try:
+        req = youtube.videos().insert(part="snippet,status", body=body,
+                                      media_body=MediaFileUpload(path, chunksize=-1, resumable=True))
+        resp = None
+        while resp is None:
+            _, resp = req.next_chunk()
+    except HttpError as e:
+        print(f"{key}: YouTube said no ({e.resp.status}). It stays in line for the next run. {e}")
+        sys.exit(1)
+    vid = resp["id"]
+    posted[key] = {"id": vid, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
+    print(f"{key}: posted https://www.youtube.com/watch?v={vid}")
+
+
+if __name__ == "__main__":
+    main()
