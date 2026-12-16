@@ -39,10 +39,16 @@ def sign_in():
 
 
 def main():
+    if not os.environ.get("YOUTUBE_AUTH"):
+        print("No YouTube sign-in saved yet (secret YOUTUBE_AUTH). Nothing to do.")
+        return
     state = json.load(open(STATE))
     posted, held = state["posted"], set(state.get("held", []))
     youtube = build("youtube", "v3", credentials=sign_in(), cache_discovery=False)
     print("Signed in to YouTube.")
+    if state.get("paused"):
+        print("Posting is paused in state.json, so nothing was posted.")
+        return
 
     data = requests.get(QUEUE_URL, timeout=60).json()
     eps = data["episodes"] if isinstance(data, dict) else data
