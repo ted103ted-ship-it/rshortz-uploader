@@ -38,13 +38,29 @@ def sign_in():
     return creds
 
 
+def save(state):
+    with open(STATE, "w") as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+
+
 def main():
     if not os.environ.get("YOUTUBE_AUTH"):
         print("No YouTube sign-in saved yet (secret YOUTUBE_AUTH). Nothing to do.")
         return
     state = json.load(open(STATE))
     posted, held = state["posted"], set(state.get("held", []))
-    youtube = build("youtube", "v3", credentials=sign_in(), cache_discovery=False)
+    try:
+        creds = sign_in()
+    except Exception as e:
+        print(f"YouTube sign-in failed: {e}")
+        if state.get("signin") != "failed":
+            state["signin"] = "failed"
+            save(state)
+        sys.exit(1)
+    if state.get("signin") != "ok":
+        state["signin"] = "ok"
+        save(state)
+    youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
     print("Signed in to YouTube.")
     if state.get("paused"):
         print("Posting is paused in state.json, so nothing was posted.")
@@ -80,7 +96,7 @@ def main():
         sys.exit(1)
     vid = resp["id"]
     posted[key] = {"id": vid, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
+    save(state)
     print(f"{key}: posted https://www.youtube.com/watch?v={vid}")
 
 
