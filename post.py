@@ -69,7 +69,11 @@ def why_failed(e):
     raw = os.environ.get("YOUTUBE_AUTH", "").strip()
     if isinstance(e, json.JSONDecodeError):
         start = raw[:1]
-        return f"not one line of JSON (starts with {start!r}, ends with {raw[-1:]!r}, {len(raw)} characters)"
+        import re
+        names = sorted(set(re.findall(r'"([A-Za-z_]{3,40})"\s*:', raw)))
+        lines = raw.count("\n") + 1
+        return (f"not one line of JSON (starts with {start!r}, ends with {raw[-1:]!r}, "
+                f"{len(raw)} characters, {lines} lines, field names seen: {names})")
     if isinstance(e, KeyError):
         return f"JSON is missing the field {e.args[0]!r}"
     text = str(e)
