@@ -1,6 +1,8 @@
 """R-Shortz hourly poster, run by GitHub Actions.
 
-Each run posts the next episode from queue.json that isn't posted or held,
+Each run posts the next episode from queue.json (Process automation) or
+glitch-queue.json (Video automation's Glitch Files), taking turns between them,
+skipping anything posted or held,
 as PUBLIC, then records it in state.json. One episode per run.
 Sign-in comes from the repo secret YOUTUBE_AUTH (one line of JSON with
 client_id, client_secret and refresh_token), never from this file.
@@ -13,7 +15,10 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-QUEUE_URL = "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/queue.json"
+QUEUES = [  # (name, list of episodes). Posting alternates between lines that have something waiting.
+    ("process", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/queue.json"),
+    ("glitch", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/glitch-queue.json"),
+]
 STATE = "state.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 
@@ -118,14 +123,27 @@ def main():
         print("Posting is paused in state.json, so nothing was posted.")
         return
 
-    data = requests.get(QUEUE_URL, timeout=60).json()
-    eps = data["episodes"] if isinstance(data, dict) else data
-    waiting = sorted((e for e in eps if e["key"] not in posted and e["key"] not in held),
-                     key=lambda e: e.get("order", 0))
-    if not waiting:
+    lines = []
+    for name, url in QUEUES:
+        r = requests.get(url, timeout=60)
+        if r.status_code == 404:
+            print(f"{name}: no list yet")
+            continue
+        r.raise_for_status()
+        data = r.json()
+        eps = data["episodes"] if isinstance(data, dict) else data
+        waiting = sorted((e for e in eps if e.get("key") and e.get("videoUrl")
+                          and e["key"] not in posted and e["key"] not in held),
+                         key=lambda e: e.get("order", 0))
+        print(f"{name}: {len(waiting)} waiting")
+        if waiting:
+            lines.append((name, waiting[0]))
+    if not lines:
         print("Nothing waiting to post.")
         return
-    ep = waiting[0]
+    last = state.get("last_line")
+    lines.sort(key=lambda x: x[0] == last)  # the line that didn't post last time goes first
+    line, ep = lines[0]
     key = ep["key"]
     print(f"{key}: downloading {ep['videoUrl']}")
     path = os.path.join(tempfile.gettempdir(), f"{key}.mp4")
@@ -148,6 +166,7 @@ def main():
         sys.exit(1)
     vid = resp["id"]
     posted[key] = {"id": vid, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    state["last_line"] = line
     save(state)
     print(f"{key}: posted https://www.youtube.com/watch?v={vid}")
 
