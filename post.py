@@ -24,6 +24,8 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 
 
 def tags_of(raw):
+    if isinstance(raw, list):
+        raw = ",".join(str(t) for t in raw)
     parts = [t.strip().lstrip("#") for t in re.split(r"[,\s]+", raw or "") if t.strip()]
     out, total = [], 0
     for t in parts:
