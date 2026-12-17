@@ -107,7 +107,7 @@ def main():
             state["signin"] = "failed"
             state["signin_problem"] = why
             save(state)
-        sys.exit(1)
+        return  # recorded in state.json; no failed run, so no hourly failure emails
     if state.get("signin") != "ok":
         state["signin"] = "ok"
         state.pop("signin_problem", None)
