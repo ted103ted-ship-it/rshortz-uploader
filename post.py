@@ -1,7 +1,7 @@
 """R-Shortz hourly poster, run by GitHub Actions.
 
 Each run posts the next episode from queue.json (Process automation) or
-glitch-queue.json (Video automation's Glitch Files), taking turns between them,
+glitch-queue.json (Video automation's Glitch Files), one from each per run,
 skipping anything posted or held,
 as PUBLIC, then records it in state.json. One episode per run.
 Sign-in comes from the repo secret YOUTUBE_AUTH (one line of JSON with
@@ -141,17 +141,27 @@ def main():
     if not lines:
         print("Nothing waiting to post.")
         return
-    last = state.get("last_line")
-    lines.sort(key=lambda x: x[0] == last)  # the line that didn't post last time goes first
-    line, ep = lines[0]
+    failed = False
+    for line, ep in lines:  # one episode from each line per run
+        if not post_one(youtube, ep, state):
+            failed = True
+    if failed:
+        sys.exit(1)
+
+
+def post_one(youtube, ep, state):
     key = ep["key"]
     print(f"{key}: downloading {ep['videoUrl']}")
     path = os.path.join(tempfile.gettempdir(), f"{key}.mp4")
-    with requests.get(ep["videoUrl"], stream=True, timeout=300) as r:
-        r.raise_for_status()
-        with open(path, "wb") as f:
-            for chunk in r.iter_content(1 << 20):
-                f.write(chunk)
+    try:
+        with requests.get(ep["videoUrl"], stream=True, timeout=300) as r:
+            r.raise_for_status()
+            with open(path, "wb") as f:
+                for chunk in r.iter_content(1 << 20):
+                    f.write(chunk)
+    except requests.RequestException as e:
+        print(f"{key}: couldn't download the video yet ({e}). It stays in line.")
+        return False
     body = {"snippet": {"title": ep["title"][:100], "description": ep.get("description", ""),
                         "tags": tags_of(ep.get("tags", "")), "categoryId": "24"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
@@ -163,12 +173,12 @@ def main():
             _, resp = req.next_chunk()
     except HttpError as e:
         print(f"{key}: YouTube said no ({e.resp.status}). It stays in line for the next run. {e}")
-        sys.exit(1)
+        return False
     vid = resp["id"]
-    posted[key] = {"id": vid, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    state["last_line"] = line
+    state["posted"][key] = {"id": vid, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     save(state)
     print(f"{key}: posted https://www.youtube.com/watch?v={vid}")
+    return True
 
 
 if __name__ == "__main__":
