@@ -28,8 +28,34 @@ def tags_of(raw):
     return out
 
 
+def read_auth(raw):
+    """Read the saved sign-in, forgiving a missing { or } or extra quotes from copying."""
+    raw = raw.strip()
+    tries = [raw]
+    if raw.startswith('"') and raw.endswith('"'):
+        try:
+            tries.append(json.loads(raw).strip())
+        except Exception:
+            pass
+    for t in list(tries):
+        body = t
+        if not body.startswith("{"):
+            body = "{" + body
+        if not body.endswith("}"):
+            body = body.rstrip(",") + "}"
+        tries.append(body)
+    for t in tries:
+        try:
+            v = json.loads(t)
+            if isinstance(v, dict):
+                return v
+        except Exception:
+            pass
+    return json.loads(raw)
+
+
 def sign_in():
-    auth = json.loads(os.environ["YOUTUBE_AUTH"])
+    auth = read_auth(os.environ["YOUTUBE_AUTH"])
     creds = Credentials(None, refresh_token=auth["refresh_token"],
                         token_uri="https://oauth2.googleapis.com/token",
                         client_id=auth["client_id"], client_secret=auth["client_secret"],
@@ -43,7 +69,7 @@ def why_failed(e):
     raw = os.environ.get("YOUTUBE_AUTH", "").strip()
     if isinstance(e, json.JSONDecodeError):
         start = raw[:1]
-        return f"not one line of JSON (starts with {start!r}, {len(raw)} characters)"
+        return f"not one line of JSON (starts with {start!r}, ends with {raw[-1:]!r}, {len(raw)} characters)"
     if isinstance(e, KeyError):
         return f"JSON is missing the field {e.args[0]!r}"
     text = str(e)
