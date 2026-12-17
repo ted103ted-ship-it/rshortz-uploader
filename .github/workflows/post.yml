@@ -22,6 +22,7 @@ jobs:
       - run: python post.py
         env:
           YOUTUBE_AUTH: ${{ secrets.YOUTUBE_AUTH }}
+          AUTH_AS_VARIABLE: ${{ vars.YOUTUBE_AUTH != '' }}
       - name: Save what was posted
         if: always()
         run: |

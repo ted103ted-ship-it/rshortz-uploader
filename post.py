@@ -47,8 +47,9 @@ def main():
     state = json.load(open(STATE))
     if not os.environ.get("YOUTUBE_AUTH", "").strip():
         print("No YouTube sign-in saved yet (secret YOUTUBE_AUTH). Nothing to do.")
-        if state.get("signin") != "missing":
-            state["signin"] = "missing"
+        where = "missing (found as a variable, not a secret)" if os.environ.get("AUTH_AS_VARIABLE") == "true" else "missing"
+        if state.get("signin") != where:
+            state["signin"] = where
             save(state)
         return
     posted, held = state["posted"], set(state.get("held", []))
