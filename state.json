@@ -147,5 +147,5 @@
   "variable_names": []
  },
  "signin": "failed",
- "signin_problem": "not one line of JSON (starts with 's', 72 characters)"
+ "signin_problem": "not one line of JSON (starts with '\"', 237 characters)"
 }
