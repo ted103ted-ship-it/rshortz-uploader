@@ -38,6 +38,21 @@ def sign_in():
     return creds
 
 
+def why_failed(e):
+    """A short, safe reason: never includes any part of the saved sign-in."""
+    raw = os.environ.get("YOUTUBE_AUTH", "").strip()
+    if isinstance(e, json.JSONDecodeError):
+        start = raw[:1]
+        return f"not one line of JSON (starts with {start!r}, {len(raw)} characters)"
+    if isinstance(e, KeyError):
+        return f"JSON is missing the field {e.args[0]!r}"
+    text = str(e)
+    for word in ("invalid_grant", "invalid_client", "unauthorized_client", "deleted_client", "invalid_request"):
+        if word in text:
+            return f"Google said {word}"
+    return type(e).__name__
+
+
 def save(state):
     with open(STATE, "w") as f:
         json.dump(state, f, indent=1, sort_keys=True)
@@ -56,13 +71,16 @@ def main():
     try:
         creds = sign_in()
     except Exception as e:
-        print(f"YouTube sign-in failed: {e}")
-        if state.get("signin") != "failed":
+        print("YouTube sign-in failed.")
+        why = why_failed(e)
+        if state.get("signin") != "failed" or state.get("signin_problem") != why:
             state["signin"] = "failed"
+            state["signin_problem"] = why
             save(state)
         sys.exit(1)
     if state.get("signin") != "ok":
         state["signin"] = "ok"
+        state.pop("signin_problem", None)
         save(state)
     youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
     print("Signed in to YouTube.")
