@@ -146,6 +146,5 @@
   ],
   "variable_names": []
  },
- "signin": "failed",
- "signin_problem": "not one line of JSON (starts with '\"', ends with ']', 237 characters, 4 lines, field names seen: ['auth_uri', 'client_id', 'client_secret', 'redirect_uris', 'token_uri'])"
+ "signin": "ok"
 }
