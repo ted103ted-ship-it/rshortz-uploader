@@ -44,10 +44,13 @@ def save(state):
 
 
 def main():
-    if not os.environ.get("YOUTUBE_AUTH"):
-        print("No YouTube sign-in saved yet (secret YOUTUBE_AUTH). Nothing to do.")
-        return
     state = json.load(open(STATE))
+    if not os.environ.get("YOUTUBE_AUTH", "").strip():
+        print("No YouTube sign-in saved yet (secret YOUTUBE_AUTH). Nothing to do.")
+        if state.get("signin") != "missing":
+            state["signin"] = "missing"
+            save(state)
+        return
     posted, held = state["posted"], set(state.get("held", []))
     try:
         creds = sign_in()
