@@ -152,7 +152,7 @@
  "held": [
   "ep56"
  ],
- "paused": true,
+ "paused": false,
  "posted": {
   "ep21": {
    "id": "before-switch"
