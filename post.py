@@ -96,6 +96,9 @@ def why_failed(e):
                         f"{cid.endswith('.apps.googleusercontent.com')}, has spaces: {cid != cid.strip() or ' ' in cid}"
                         f"; client_secret {len(sec)} chars, GOCSPX style: {sec.startswith('GOCSPX-')}, has spaces: {' ' in sec or sec != sec.strip()}"
                         f"; refresh_token {len(tok)} chars, starts like one: {tok.startswith('1//')}")
+                import hashlib  # short one-way fingerprints, to tell whether a re-saved line changed
+                fp = lambda s: hashlib.sha256(s.encode()).hexdigest()[:6]
+                out += f"; fingerprints id {fp(cid)} secret {fp(sec)} token {fp(tok)}"
             except Exception:
                 pass
             return out
