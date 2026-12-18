@@ -137,7 +137,8 @@ def main():
         print("Posting is paused in state.json, so nothing was posted.")
         return
 
-    lines = []
+    lines, catchup_waiting = [], {}
+    catchup = state.get("catchup") or []
     for name, url in QUEUES:
         r = requests.get(url, timeout=60)
         if r.status_code == 404:
@@ -152,6 +153,12 @@ def main():
         print(f"{name}: {len(waiting)} waiting")
         if waiting:
             lines.append((name, waiting[0]))
+        catchup_waiting[name] = [e for e in waiting if e["key"] in catchup]
+    if any(catchup_waiting.values()):
+        return catch_up(youtube, catchup_waiting, state)
+    if catchup:  # all reposted; back to one from each line per run
+        state.pop("catchup")
+        save(state)
     if not lines:
         print("Nothing waiting to post.")
         return
@@ -164,6 +171,30 @@ def main():
             failed = True
     if failed:
         sys.exit(1)
+
+
+CATCHUP_PER_RUN = 12
+
+
+def catch_up(youtube, waiting, state):
+    """Repost the episodes that went to the wrong channel, alternating lines, several per run."""
+    order = []
+    queues = [list(v) for v in waiting.values()]
+    while any(queues):
+        for q in queues:
+            if q:
+                order.append(q.pop(0))
+    done = 0
+    for ep in order[:CATCHUP_PER_RUN]:
+        ok = post_one(youtube, ep, state)
+        if ok == "wrong channel":
+            return
+        if not ok:
+            print("Stopping the catch-up for this run; the rest stay in line.")
+            sys.exit(1)
+        done += 1
+    left = len(order) - done
+    print(f"Catch-up: posted {done}, {left} left.")
 
 
 def post_one(youtube, ep, state):
