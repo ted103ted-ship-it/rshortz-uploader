@@ -249,7 +249,7 @@
   "variable_names": []
  },
  "signin": "failed",
- "signin_problem": "Google said invalid_client",
+ "signin_problem": "Google said invalid_client (The provided client secret is invalid.); client_id 72 chars, ends with googleusercontent.com: True, has spaces: False; client_secret 35 chars, GOCSPX style: True, has spaces: False; refresh_token 127 chars, starts like one: True",
  "wrong_channel_posts": {
   "ep46": {
    "at": "2026-12-18T01:36:24Z",
