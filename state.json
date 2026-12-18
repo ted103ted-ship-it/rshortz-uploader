@@ -248,7 +248,8 @@
   ],
   "variable_names": []
  },
- "signin": "ok",
+ "signin": "failed",
+ "signin_problem": "Google said invalid_client",
  "wrong_channel_posts": {
   "ep46": {
    "at": "2026-12-18T01:36:24Z",
