@@ -34,7 +34,7 @@
   "glitch-ep5"
  ],
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
- "channel_seen": "unknown (sign-in can only upload)",
+ "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
   "ep46": {
    "id": "before-switch"
@@ -226,6 +226,30 @@
   "ep45": {
    "id": "before-switch"
   },
+  "ep46": {
+   "at": "2026-12-18T22:52:37Z",
+   "id": "6QTzI-XHccg"
+  },
+  "ep47": {
+   "at": "2026-12-18T22:52:42Z",
+   "id": "y1fYwHn9IC0"
+  },
+  "ep48": {
+   "at": "2026-12-18T22:52:45Z",
+   "id": "yYGi_h0ds0A"
+  },
+  "ep49": {
+   "at": "2026-12-18T22:52:50Z",
+   "id": "Jz7R-qvu9ik"
+  },
+  "ep50": {
+   "at": "2026-12-18T22:52:54Z",
+   "id": "IhlchtwTbHU"
+  },
+  "ep51": {
+   "at": "2026-12-18T22:52:58Z",
+   "id": "f6HFnRELSh8"
+  },
   "ep52": {
    "id": "before-switch"
   },
@@ -240,6 +264,30 @@
   },
   "ep57": {
    "id": "before-switch"
+  },
+  "ep58": {
+   "at": "2026-12-18T22:53:00Z",
+   "id": "GT3pNqcNt5Y"
+  },
+  "glitch-ep1": {
+   "at": "2026-12-18T22:52:40Z",
+   "id": "6s5uQG64_zQ"
+  },
+  "glitch-ep2": {
+   "at": "2026-12-18T22:52:44Z",
+   "id": "5a3wIjr3n04"
+  },
+  "glitch-ep3": {
+   "at": "2026-12-18T22:52:47Z",
+   "id": "ya5UxDyOUBM"
+  },
+  "glitch-ep4": {
+   "at": "2026-12-18T22:52:52Z",
+   "id": "oCqnyrkqbjM"
+  },
+  "glitch-ep5": {
+   "at": "2026-12-18T22:52:55Z",
+   "id": "hVoVcLVa1Sk"
   }
  },
  "seen": {
@@ -248,8 +296,7 @@
   ],
   "variable_names": []
  },
- "signin": "failed",
- "signin_problem": "Google said invalid_client (The provided client secret is invalid.); client_id 72 chars, ends with googleusercontent.com: True, has spaces: False; client_secret 35 chars, GOCSPX style: True, has spaces: False; refresh_token 127 chars, starts like one: True; fingerprints id ea4e16 secret b17053 token 551198",
+ "signin": "ok",
  "wrong_channel_posts": {
   "ep46": {
    "at": "2026-12-18T01:36:24Z",
