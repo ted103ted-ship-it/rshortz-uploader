@@ -1,38 +1,5 @@
 {
- "catchup": [
-  "ep46",
-  "ep47",
-  "ep48",
-  "ep49",
-  "ep50",
-  "ep51",
-  "ep58",
-  "ep59",
-  "ep60",
-  "ep61",
-  "ep62",
-  "ep63",
-  "ep64",
-  "ep65",
-  "ep66",
-  "ep67",
-  "ep68",
-  "ep69",
-  "ep70",
-  "ep71",
-  "ep72",
-  "ep73",
-  "ep74",
-  "ep75",
-  "ep76",
-  "ep77",
-  "ep78",
-  "glitch-ep1",
-  "glitch-ep2",
-  "glitch-ep3",
-  "glitch-ep4",
-  "glitch-ep5"
- ],
+ "burst_last": "2026-12-18T23:30:13Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
  "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
@@ -349,6 +316,14 @@
    "at": "2026-12-18T22:56:00Z",
    "id": "TA0t81EnuM0"
   },
+  "ep79": {
+   "at": "2026-12-18T23:01:17Z",
+   "id": "CZTzA2gY7_Y"
+  },
+  "ep80": {
+   "at": "2026-12-18T23:30:16Z",
+   "id": "hWd9H94-Zi0"
+  },
   "glitch-ep1": {
    "at": "2026-12-18T22:52:40Z",
    "id": "6s5uQG64_zQ"
@@ -368,6 +343,14 @@
   "glitch-ep5": {
    "at": "2026-12-18T22:52:55Z",
    "id": "hVoVcLVa1Sk"
+  },
+  "glitch-ep6": {
+   "at": "2026-12-18T23:01:26Z",
+   "id": "8-gTWBAdvHw"
+  },
+  "glitch-ep7": {
+   "at": "2026-12-18T23:30:18Z",
+   "id": "P2Kliv5XFww"
   }
  },
  "seen": {
