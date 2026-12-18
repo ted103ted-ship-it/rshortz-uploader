@@ -121,6 +121,18 @@ def main():
         save(state)
     youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
     print("Signed in to YouTube.")
+    want = state.get("channel_expected")
+    try:  # only works if the sign-in also allows reading; upload-only sign-ins get a 403
+        items = youtube.channels().list(part="id", mine=True).execute().get("items", [])
+        seen = items[0]["id"] if items else "none"
+    except HttpError:
+        seen = "unknown (sign-in can only upload)"
+    if state.get("channel_seen") != seen:
+        state["channel_seen"] = seen
+        save(state)
+    if want and seen.startswith("UC") and seen != want:
+        print(f"Signed in to channel {seen}, but posts should go to {want}. Nothing was posted.")
+        return
     if state.get("paused"):
         print("Posting is paused in state.json, so nothing was posted.")
         return
@@ -145,7 +157,10 @@ def main():
         return
     failed = False
     for line, ep in lines:  # one episode from each line per run
-        if not post_one(youtube, ep, state):
+        ok = post_one(youtube, ep, state)
+        if ok == "wrong channel":
+            return  # paused itself; see state.json
+        if not ok:
             failed = True
     if failed:
         sys.exit(1)
@@ -177,6 +192,16 @@ def post_one(youtube, ep, state):
         print(f"{key}: YouTube said no ({e.resp.status}). It stays in line for the next run. {e}")
         return False
     vid = resp["id"]
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    got, want = resp.get("snippet", {}).get("channelId"), state.get("channel_expected")
+    if want and got and got != want:
+        state.setdefault("wrong_channel_posts", {})[key] = {"id": vid, "at": now, "channel": got}
+        state["paused"] = True
+        save(state)
+        print(f"{key}: went to channel {got}, not {want}. Posting paused itself; {key} stays in line.")
+        return "wrong channel"
+    if got and state.get("channel_seen") != got:
+        state["channel_seen"] = got
     state["posted"][key] = {"id": vid, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     save(state)
     print(f"{key}: posted https://www.youtube.com/watch?v={vid}")

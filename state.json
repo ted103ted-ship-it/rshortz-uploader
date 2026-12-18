@@ -76,6 +76,31 @@
     "ep45": {
       "id": "before-switch"
     },
+    "ep52": {
+      "id": "before-switch"
+    },
+    "ep53": {
+      "id": "before-switch"
+    },
+    "ep54": {
+      "id": "before-switch"
+    },
+    "ep55": {
+      "id": "before-switch"
+    },
+    "ep57": {
+      "id": "before-switch"
+    }
+  },
+  "seen": {
+    "secret_names": [
+      "YOUTUBE_AUTH"
+    ],
+    "variable_names": []
+  },
+  "signin": "ok",
+  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
+  "cookie_playz_posts": {
     "ep46": {
       "id": "before-switch"
     },
@@ -92,21 +117,6 @@
       "id": "before-switch"
     },
     "ep51": {
-      "id": "before-switch"
-    },
-    "ep52": {
-      "id": "before-switch"
-    },
-    "ep53": {
-      "id": "before-switch"
-    },
-    "ep54": {
-      "id": "before-switch"
-    },
-    "ep55": {
-      "id": "before-switch"
-    },
-    "ep57": {
       "id": "before-switch"
     },
     "ep58": {
@@ -203,12 +213,5 @@
       "at": "2026-12-18T00:54:48Z",
       "id": "8gXf78RcuKQ"
     }
-  },
-  "seen": {
-    "secret_names": [
-      "YOUTUBE_AUTH"
-    ],
-    "variable_names": []
-  },
-  "signin": "ok"
+  }
 }
