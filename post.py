@@ -7,7 +7,7 @@ as PUBLIC, then records it in state.json. One episode per run.
 Sign-in comes from the repo secret YOUTUBE_AUTH (one line of JSON with
 client_id, client_secret and refresh_token), never from this file.
 """
-import datetime, json, os, re, sys, tempfile
+import datetime, time, json, os, re, sys, tempfile
 import requests
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
@@ -152,7 +152,7 @@ def main():
         print("Posting is paused in state.json, so nothing was posted.")
         return
 
-    lines, catchup_waiting = [], {}
+    lines, catchup_waiting, all_waiting = [], {}, {}
     catchup = state.get("catchup") or []
     for name, url in QUEUES:
         r = requests.get(url, timeout=60)
@@ -169,6 +169,7 @@ def main():
         if waiting:
             lines.append((name, waiting[0]))
         catchup_waiting[name] = [e for e in waiting if e["key"] in catchup]
+        all_waiting[name] = waiting
     if any(catchup_waiting.values()):
         return catch_up(youtube, catchup_waiting, state)
     if catchup:  # all reposted; back to one from each line per run
@@ -177,6 +178,8 @@ def main():
     if not lines:
         print("Nothing waiting to post.")
         return
+    if in_burst(now_utc()):
+        return burst(youtube, all_waiting, state)
     failed = False
     for line, ep in lines:  # one episode from each line per run
         ok = post_one(youtube, ep, state)
@@ -189,6 +192,56 @@ def main():
 
 
 CATCHUP_PER_RUN = 12
+
+# Tray, Dec 18: "two every 30 minutes from 3 pm to 11.59pm" (Pacific) to make up lost time.
+BURST_START = datetime.datetime(2026, 12, 18, 23, 0, tzinfo=datetime.timezone.utc)   # 3:00 PM PT
+BURST_END = datetime.datetime(2026, 12, 19, 8, 0, tzinfo=datetime.timezone.utc)     # midnight PT
+BURST_EVERY = datetime.timedelta(minutes=30)
+BURST_RUN_LIMIT = datetime.timedelta(minutes=40)  # job timeout is 50
+
+
+def now_utc():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def in_burst(t):
+    return BURST_START <= t < BURST_END
+
+
+def last_post_time(state):
+    ats = [v.get("at") for v in state["posted"].values() if v.get("at")]
+    if not ats:
+        return None
+    return datetime.datetime.strptime(max(ats), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+
+
+def burst(youtube, waiting, state):
+    """Two at a time, 30 minutes apart: one from each line, the other line fills in when one is empty."""
+    queues = [list(v) for v in waiting.values()]
+    started = now_utc()
+    while any(queues):
+        last = state.get("burst_last")
+        last = datetime.datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc) if last else None
+        due = max(now_utc(), last + BURST_EVERY - datetime.timedelta(seconds=60)) if last else now_utc()
+        if not in_burst(due) or due - started > BURST_RUN_LIMIT:
+            print("Next pair is for the next run.")
+            return
+        wait = (due - now_utc()).total_seconds()
+        if wait > 0:
+            print(f"Waiting {int(wait)}s for the next pair.")
+            time.sleep(wait)
+        pair = [q.pop(0) for q in queues if q]
+        while len(pair) < 2 and any(queues):
+            longest = max(queues, key=len)
+            pair.append(longest.pop(0))
+        state["burst_last"] = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
+        save(state)
+        for ep in pair[:2]:
+            ok = post_one(youtube, ep, state)
+            if ok == "wrong channel":
+                return
+            if not ok:
+                sys.exit(1)
 
 
 def catch_up(youtube, waiting, state):
