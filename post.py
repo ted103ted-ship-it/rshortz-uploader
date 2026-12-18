@@ -86,7 +86,19 @@ def why_failed(e):
     text = str(e)
     for word in ("invalid_grant", "invalid_client", "unauthorized_client", "deleted_client", "invalid_request"):
         if word in text:
-            return f"Google said {word}"
+            import re
+            desc = re.search(r"error_description['\"]?\s*:\s*['\"]([^'\"]{0,120})", text)
+            out = f"Google said {word}" + (f" ({desc.group(1)})" if desc else "")
+            try:  # shapes only, never values
+                a = read_auth(raw)
+                cid, sec, tok = (str(a.get(k, "")) for k in ("client_id", "client_secret", "refresh_token"))
+                out += (f"; client_id {len(cid)} chars, ends with googleusercontent.com: "
+                        f"{cid.endswith('.apps.googleusercontent.com')}, has spaces: {cid != cid.strip() or ' ' in cid}"
+                        f"; client_secret {len(sec)} chars, GOCSPX style: {sec.startswith('GOCSPX-')}, has spaces: {' ' in sec or sec != sec.strip()}"
+                        f"; refresh_token {len(tok)} chars, starts like one: {tok.startswith('1//')}")
+            except Exception:
+                pass
+            return out
     return type(e).__name__
 
 
