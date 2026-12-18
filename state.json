@@ -34,6 +34,7 @@
   "glitch-ep5"
  ],
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
+ "channel_seen": "unknown (sign-in can only upload)",
  "cookie_playz_posts": {
   "ep46": {
    "id": "before-switch"
@@ -151,7 +152,7 @@
  "held": [
   "ep56"
  ],
- "paused": false,
+ "paused": true,
  "posted": {
   "ep21": {
    "id": "before-switch"
@@ -247,5 +248,12 @@
   ],
   "variable_names": []
  },
- "signin": "ok"
+ "signin": "ok",
+ "wrong_channel_posts": {
+  "ep46": {
+   "at": "2026-12-18T01:36:24Z",
+   "channel": "UCeq1Z6ij_xgtoTn8tAFNXSQ",
+   "id": "EEUreVLsm04"
+  }
+ }
 }
