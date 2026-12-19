@@ -1,5 +1,5 @@
 {
- "burst_last": "2026-12-19T04:16:57Z",
+ "burst_last": "2026-12-19T05:14:57Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
  "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
@@ -373,9 +373,25 @@
    "at": "2026-12-19T04:17:04Z",
    "id": "RhMc4-NQk8Y"
   },
+  "glitch-ep19": {
+   "at": "2026-12-19T04:45:59Z",
+   "id": "wc5TVJYyaZI"
+  },
   "glitch-ep2": {
    "at": "2026-12-18T22:52:44Z",
    "id": "5a3wIjr3n04"
+  },
+  "glitch-ep20": {
+   "at": "2026-12-19T04:46:02Z",
+   "id": "J0xD5L0bkxQ"
+  },
+  "glitch-ep21": {
+   "at": "2026-12-19T05:14:59Z",
+   "id": "1vK5k9qt4dA"
+  },
+  "glitch-ep22": {
+   "at": "2026-12-19T05:15:01Z",
+   "id": "FSZT9zeyCXY"
   },
   "glitch-ep3": {
    "at": "2026-12-18T22:52:47Z",
