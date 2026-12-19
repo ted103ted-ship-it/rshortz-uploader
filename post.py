@@ -277,6 +277,8 @@ def post_one(youtube, ep, state):
                     f.write(chunk)
     except requests.RequestException as e:
         print(f"{key}: couldn't download the video yet ({e}). It stays in line.")
+        state["last_error"] = {"key": key, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "what": f"download: {type(e).__name__}"}
+        save(state)
         return False
     body = {"snippet": {"title": ep["title"][:100], "description": ep.get("description", ""),
                         "tags": tags_of(ep.get("tags", "")), "categoryId": "24"},
@@ -289,6 +291,10 @@ def post_one(youtube, ep, state):
             _, resp = req.next_chunk()
     except HttpError as e:
         print(f"{key}: YouTube said no ({e.resp.status}). It stays in line for the next run. {e}")
+        reason = re.search(r'"reason":\s*"([A-Za-z]+)"', (e.content or b"").decode("utf-8", "replace")) if hasattr(e, "content") else None
+        state["last_error"] = {"key": key, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                               "what": f"YouTube {e.resp.status} {reason.group(1) if reason else ''}".strip()}
+        save(state)
         return False
     vid = resp["id"]
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
