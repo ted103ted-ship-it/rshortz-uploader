@@ -23,16 +23,56 @@ STATE = "state.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 
 
-def tags_of(raw):
+# Tray, Dec 19: tags on every video from now on: topic tags for the episode plus R-Shortz tags.
+CHANNEL_TAGS = ["R-Shortz", "R Shortz", "rshortz", "R-Shortz stories", "animated stories",
+                "storytime", "youtube shorts", "shorts"]
+LINE_TAGS = {  # commonly searched phrases for each kind of story
+    "process": ["reddit stories", "aita", "am i the jerk", "reddit storytime", "family drama", "relationship drama"],
+    "glitch": ["glitch in the matrix", "creepy stories", "scary stories", "unexplained", "paranormal", "true scary stories"],
+}
+SPACED = {  # joined hashtags -> the way people type them in search
+    "redditstories": "reddit stories", "glitchinthematrix": "glitch in the matrix", "scarystories": "scary stories",
+    "timeslip": "time slip", "timeloop": "time loop", "familydrama": "family drama", "motherinlaw": "mother in law",
+    "weddingdrama": "wedding drama", "friendsdrama": "friend drama", "friendshipdrama": "friendship drama",
+    "moneydrama": "money drama", "giftideas": "gift ideas", "dormlife": "dorm life", "movingout": "moving out",
+    "moveout": "moving out", "glitchfiles": "glitch files", "blendedfamily": "blended family",
+    "animatedstory": "animated story", "blockyanimation": "blocky animation", "childfree": "child free",
+}
+GENERIC = {"r-shortz", "r-shortz3", "rshortz", "shorts", "fyp", "storytime", "animation", "blockycartoon",
+           "storytimeanimated", "youtubeshorts"}
+
+
+def tag_cost(t):  # how YouTube counts toward its 500-character limit
+    return len(t) + (2 if " " in t else 0)
+
+
+def build_tags(ep, line):
+    raw = ep.get("tags", "")
     if isinstance(raw, list):
         raw = ",".join(str(t) for t in raw)
-    parts = [t.strip().lstrip("#") for t in re.split(r"[,\s]+", raw or "") if t.strip()]
-    out, total = [], 0
-    for t in parts:
-        if total + len(t) + 2 > 450:
-            break
-        out.append(t); total += len(t) + 2
+    own = [t.strip().lstrip("#").lower() for t in re.split(r"[,\s]+", raw or "") if t.strip()]
+    topic = []
+    for t in own:
+        if t in GENERIC:
+            continue
+        topic.append(SPACED.get(t, t))
+    wanted = topic + LINE_TAGS.get(line, []) + ["glitch files" if line == "glitch" else "aita stories"]
+    out, seen = [], set()
+    budget = 480 - sum(tag_cost(t) + 1 for t in CHANNEL_TAGS)  # channel tags always fit
+    for t in wanted:
+        if t.lower() in seen or not t:
+            continue
+        if tag_cost(t) + 1 > budget:
+            continue
+        out.append(t); seen.add(t.lower()); budget -= tag_cost(t) + 1
+    for t in CHANNEL_TAGS:
+        if t.lower() not in seen:
+            out.append(t); seen.add(t.lower())
     return out
+
+
+def tags_of(raw):  # kept for older callers
+    return build_tags({"tags": raw}, "")
 
 
 def read_auth(raw):
@@ -166,6 +206,8 @@ def main():
         r.raise_for_status()
         data = r.json()
         eps = data["episodes"] if isinstance(data, dict) else data
+        for e in eps:
+            e["_line"] = name
         waiting = sorted((e for e in eps if e.get("key") and e.get("videoUrl")
                           and e["key"] not in posted and e["key"] not in held),
                          key=lambda e: e.get("order", 0))
@@ -309,7 +351,7 @@ def post_one(youtube, ep, state):
         save(state)
         return False
     body = {"snippet": {"title": ep["title"][:100], "description": ep.get("description", ""),
-                        "tags": tags_of(ep.get("tags", "")), "categoryId": "24"},
+                        "tags": build_tags(ep, ep.get("_line", "")), "categoryId": "24"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     try:
         req = youtube.videos().insert(part="snippet,status", body=body,
