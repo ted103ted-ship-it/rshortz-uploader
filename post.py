@@ -265,8 +265,32 @@ def catch_up(youtube, waiting, state):
     print(f"Catch-up: posted {done}, {left} left.")
 
 
+_recent = None
+
+
+def recent_titles(youtube):
+    """Titles of the channel's latest 50 uploads, if the sign-in can read them; else None."""
+    global _recent
+    if _recent is None:
+        try:
+            ch = youtube.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+            pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+            items = youtube.playlistItems().list(part="snippet", playlistId=pl, maxResults=50).execute().get("items", [])
+            _recent = {i["snippet"]["title"]: i["snippet"]["resourceId"]["videoId"] for i in items}
+        except Exception:
+            _recent = {}
+    return _recent
+
+
 def post_one(youtube, ep, state):
     key = ep["key"]
+    title = ep["title"][:100]
+    already = recent_titles(youtube).get(title)
+    if already:  # never post the same episode twice
+        print(f"{key}: already on the channel as {already}; not posting again.")
+        state["posted"][key] = {"id": already, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "found": True}
+        save(state)
+        return True
     print(f"{key}: downloading {ep['videoUrl']}")
     path = os.path.join(tempfile.gettempdir(), f"{key}.mp4")
     try:
@@ -302,6 +326,8 @@ def post_one(youtube, ep, state):
         save(state)
         return False
     vid = resp["id"]
+    if _recent is not None:
+        _recent[title] = vid
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     got, want = resp.get("snippet", {}).get("channelId"), state.get("channel_expected")
     if want and got and got != want:

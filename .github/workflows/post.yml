@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # latest record, not the one from when the run was queued
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -42,9 +44,21 @@ jobs:
       - name: Save what was posted
         if: always()
         run: |
-          if ! git diff --quiet state.json; then
-            git config user.name "rshortz-poster"
-            git config user.email "rshortz-poster@users.noreply.github.com"
-            git commit -am "Update posting record"
-            git push
-          fi
+          git config user.name "rshortz-poster"
+          git config user.email "rshortz-poster@users.noreply.github.com"
+          cp state.json /tmp/mine.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 - <<'PY'
+          import json
+          mine, theirs = json.load(open("/tmp/mine.json")), json.load(open("state.json"))
+          merged = dict(mine)
+          for k in ("posted", "wrong_channel_posts", "cookie_playz_posts"):
+              merged[k] = {**theirs.get(k, {}), **mine.get(k, {})}
+          json.dump(merged, open("state.json", "w"), indent=1, sort_keys=True)
+          PY
+            git diff --quiet state.json && exit 0
+            git commit -qam "Update posting record" && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
