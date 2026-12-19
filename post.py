@@ -296,6 +296,11 @@ def post_one(youtube, ep, state):
                                "what": f"YouTube {e.resp.status} {reason.group(1) if reason else ''}".strip()}
         save(state)
         return False
+    except Exception as e:  # network trouble mid-upload and the like
+        print(f"{key}: upload broke off ({type(e).__name__}: {e}). It stays in line.")
+        state["last_error"] = {"key": key, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "what": f"upload: {type(e).__name__}"}
+        save(state)
+        return False
     vid = resp["id"]
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     got, want = resp.get("snippet", {}).get("channelId"), state.get("channel_expected")
