@@ -148,6 +148,10 @@ def main():
     if want and seen.startswith("UC") and seen != want:
         print(f"Signed in to channel {seen}, but posts should go to {want}. Nothing was posted.")
         return
+    until = state.get("paused_until")
+    if until and now_utc().strftime("%Y-%m-%dT%H:%M:%SZ") < until:
+        print(f"Posting is paused until {until} (UTC), so nothing was posted.")
+        return
     if state.get("paused"):
         print("Posting is paused in state.json, so nothing was posted.")
         return
