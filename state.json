@@ -1,5 +1,5 @@
 {
- "burst_last": "2026-12-19T02:20:57Z",
+ "burst_last": "2026-12-19T03:18:57Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
  "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
@@ -119,6 +119,11 @@
  "held": [
   "ep56"
  ],
+ "last_error": {
+  "at": "2026-12-19T03:18:58Z",
+  "key": "glitch-ep15",
+  "what": "upload: BrokenPipeError"
+ },
  "paused": false,
  "posted": {
   "ep21": {
@@ -343,6 +348,14 @@
   "glitch-ep12": {
    "at": "2026-12-19T02:21:02Z",
    "id": "zf7I5zQysLc"
+  },
+  "glitch-ep13": {
+   "at": "2026-12-19T02:50:00Z",
+   "id": "-s4jfvZt5Fc"
+  },
+  "glitch-ep14": {
+   "at": "2026-12-19T02:50:04Z",
+   "id": "rt3Yf8r7CJk"
   },
   "glitch-ep2": {
    "at": "2026-12-18T22:52:44Z",
