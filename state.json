@@ -1,7 +1,7 @@
 {
  "burst_last": "2026-12-19T05:14:57Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
- "channel_seen": "unknown (sign-in can only upload)",
+ "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
   "ep46": {
    "id": "before-switch"
@@ -333,6 +333,10 @@
   "ep81": {
    "at": "2026-12-19T00:54:01Z",
    "id": "TbhEY-f4blg"
+  },
+  "ep82": {
+   "at": "2026-12-22T08:05:13Z",
+   "id": "hknTDLwL0Zo"
   },
   "glitch-ep1": {
    "at": "2026-12-18T22:52:40Z",
