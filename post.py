@@ -226,6 +226,13 @@ def main():
         return
     if in_burst(now_utc()):
         return burst(youtube, all_waiting, state)
+    per_run = per_run_now(now_utc())
+    if per_run > 1:  # a busier stretch: take more per run, one from each line first
+        queues = [list(v) for v in all_waiting.values()]
+        picks = [q.pop(0) for q in queues if q]
+        while len(picks) < per_run and any(queues):
+            picks.append(max(queues, key=len).pop(0))
+        lines = [(ep.get("_line", ""), ep) for ep in picks[:per_run]]
     failed = False
     for line, ep in lines:  # one episode from each line per run
         ok = post_one(youtube, ep, state)
@@ -244,6 +251,20 @@ BURST_START = datetime.datetime(2026, 12, 18, 23, 0, tzinfo=datetime.timezone.ut
 BURST_END = datetime.datetime(2026, 12, 19, 8, 0, tzinfo=datetime.timezone.utc)     # midnight PT
 BURST_EVERY = datetime.timedelta(minutes=30)
 BURST_RUN_LIMIT = datetime.timedelta(minutes=40)  # job timeout is 50
+
+
+# Tray, Dec 23: "two story videos an hour for the rest of today" (Pacific), then back to one an hour.
+PER_RUN_WINDOWS = [
+    (datetime.datetime(2026, 12, 23, 20, 0, tzinfo=datetime.timezone.utc),
+     datetime.datetime(2026, 12, 24, 8, 0, tzinfo=datetime.timezone.utc), 2),
+]
+
+
+def per_run_now(t):
+    for start, end, n in PER_RUN_WINDOWS:
+        if start <= t < end:
+            return n
+    return 1
 
 
 def now_utc():
