@@ -133,6 +133,7 @@
   ],
   "process": 3
  },
+ "other_turn": 1,
  "paused": false,
  "paused_until": "2026-12-19T08:00:00Z",
  "posted": {
