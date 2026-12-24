@@ -18,7 +18,9 @@ from googleapiclient.http import MediaFileUpload
 QUEUES = [  # (name, list of episodes). Posting alternates between lines that have something waiting.
     ("process", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/queue.json"),
     ("glitch", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/glitch-queue.json"),
+    ("thisorthat", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/thisorthat-queue.json"),
 ]
+DAILY_CAP = 95  # YouTube allows 100 uploads a day per Google project (resets at midnight Pacific)
 STATE = "state.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 
@@ -226,13 +228,29 @@ def main():
         return
     if in_burst(now_utc()):
         return burst(youtube, all_waiting, state)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":  # two timers an hour; only one batch per clock hour
+        hour = now_utc().strftime("%Y-%m-%dT%H")
+        if any(v.get("at", "").startswith(hour) and not v.get("found") for v in state["posted"].values()):
+            print("Already posted this hour.")
+            return
+    left_today = DAILY_CAP - posted_today(state)
+    if left_today <= 0:
+        print("Reached today's upload limit; the rest wait for tomorrow.")
+        return
+    mix = state.get("mix")
+    if mix and per_run_now(now_utc()) == 1:  # standing mix, e.g. {"process": 4, "glitch": 2, "thisorthat": 1}
+        picks = []
+        for name, _ in QUEUES:
+            picks += all_waiting.get(name, [])[:int(mix.get(name, 0))]
+        lines = [(ep.get("_line", ""), ep) for ep in picks]
+    lines = lines[:left_today]
     per_run = per_run_now(now_utc())
     if per_run > 1:  # a busier stretch: take more per run, one from each line first
         queues = [list(v) for v in all_waiting.values()]
         picks = [q.pop(0) for q in queues if q]
         while len(picks) < per_run and any(queues):
             picks.append(max(queues, key=len).pop(0))
-        lines = [(ep.get("_line", ""), ep) for ep in picks[:per_run]]
+        lines = [(ep.get("_line", ""), ep) for ep in picks[:min(per_run, left_today)]]
     failed = False
     for line, ep in lines:  # one episode from each line per run
         ok = post_one(youtube, ep, state)
@@ -265,6 +283,21 @@ def per_run_now(t):
         if start <= t < end:
             return n
     return 1
+
+
+def posted_today(state):
+    from zoneinfo import ZoneInfo
+    pt = ZoneInfo("America/Los_Angeles")
+    today = now_utc().astimezone(pt).date()
+    n = 0
+    for v in list(state["posted"].values()) + list(state.get("wrong_channel_posts", {}).values()):
+        at, found = v.get("at"), v.get("found")
+        if not at or found:
+            continue
+        t = datetime.datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+        if t.astimezone(pt).date() == today:
+            n += 1
+    return n
 
 
 def now_utc():
