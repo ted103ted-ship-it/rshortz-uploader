@@ -241,6 +241,12 @@ def main():
         if any(v.get("at", "").startswith(hour) and not v.get("found") for v in state["posted"].values()):
             print("Already posted this hour.")
             return
+    from zoneinfo import ZoneInfo
+    pt_hour = now_utc().astimezone(ZoneInfo("America/Los_Angeles")).hour
+    quiet = state.get("quiet_hours")  # Tray, Dec 24: no uploads 2 AM to 8 AM Pacific
+    if quiet and quiet[0] <= pt_hour < quiet[1]:
+        print(f"Quiet hours ({quiet[0]}:00 to {quiet[1]}:00 Pacific); nothing posted.")
+        return
     left_today = DAILY_CAP - posted_today(state)
     if left_today <= 0:
         print("Reached today's upload limit; the rest wait for tomorrow.")

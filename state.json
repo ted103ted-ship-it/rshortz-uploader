@@ -131,7 +131,8 @@
    "glitch",
    "thisorthat"
   ],
-  "process": 3
+  "process": 3,
+  "stickman": 1
  },
  "other_turn": 1,
  "paused": false,
@@ -777,6 +778,10 @@
    "id": "kJaMp9F2j-E"
   }
  },
+ "quiet_hours": [
+  2,
+  8
+ ],
  "seen": {
   "secret_names": [
    "YOUTUBE_AUTH"
