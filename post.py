@@ -19,6 +19,7 @@ QUEUES = [  # (name, list of episodes). Posting alternates between lines that ha
     ("process", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/queue.json"),
     ("glitch", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/glitch-queue.json"),
     ("thisorthat", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/thisorthat-queue.json"),
+    ("stickman", "https://raw.githubusercontent.com/ted103ted-ship-it/rshortz-videos/main/stickman-queue.json"),
 ]
 DAILY_CAP = 95  # YouTube allows 100 uploads a day per Google project (resets at midnight Pacific)
 STATE = "state.json"
@@ -32,8 +33,10 @@ LINE_TAGS = {  # commonly searched phrases for each kind of story
     "process": ["reddit stories", "aita", "am i the jerk", "reddit storytime", "family drama", "relationship drama"],
     "glitch": ["glitch in the matrix", "creepy stories", "scary stories", "unexplained", "paranormal", "true scary stories"],
     "thisorthat": ["this or that", "life lessons", "motivation", "mindset", "self improvement", "3d animation"],
+    "stickman": ["stickman fight", "stick figure animation", "stickman animation", "animated fight", "who would win", "life lessons"],
 }
-LINE_NAME_TAG = {"glitch": "glitch files", "process": "aita stories", "thisorthat": "this or that shorts"}
+LINE_NAME_TAG = {"glitch": "glitch files", "process": "aita stories", "thisorthat": "this or that shorts",
+                 "stickman": "stick man matchups"}
 SPACED = {  # joined hashtags -> the way people type them in search
     "redditstories": "reddit stories", "glitchinthematrix": "glitch in the matrix", "scarystories": "scary stories",
     "timeslip": "time slip", "timeloop": "time loop", "familydrama": "family drama", "motherinlaw": "mother in law",
