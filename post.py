@@ -386,6 +386,11 @@ def catch_up(youtube, waiting, state):
 _recent = None
 
 
+def norm_title(t):  # "Same coins. Same jar. #shorts" and "same coins same jar" count as one
+    t = re.sub(r"#\w+", " ", t.lower())
+    return " ".join(re.findall(r"[a-z0-9']+", t))
+
+
 def recent_titles(youtube):
     """Titles of every upload on the channel, if the sign-in can read them; else empty."""
     global _recent
@@ -397,7 +402,7 @@ def recent_titles(youtube):
             for _ in range(40):  # every upload on the channel, 50 a page
                 resp = youtube.playlistItems().list(part="snippet", playlistId=pl, maxResults=50, pageToken=token).execute()
                 for i in resp.get("items", []):
-                    _recent.setdefault(i["snippet"]["title"], i["snippet"]["resourceId"]["videoId"])
+                    _recent.setdefault(norm_title(i["snippet"]["title"]), i["snippet"]["resourceId"]["videoId"])
                 token = resp.get("nextPageToken")
                 if not token:
                     break
@@ -409,7 +414,7 @@ def recent_titles(youtube):
 def post_one(youtube, ep, state):
     key = ep["key"]
     title = ep["title"][:100]
-    already = recent_titles(youtube).get(title)
+    already = recent_titles(youtube).get(norm_title(title))
     if already:  # never post the same episode twice
         print(f"{key}: already on the channel as {already}; not posting again.")
         state["posted"][key] = {"id": already, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "found": True}
@@ -451,7 +456,7 @@ def post_one(youtube, ep, state):
         return False
     vid = resp["id"]
     if _recent is not None:
-        _recent[title] = vid
+        _recent[norm_title(title)] = vid
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     got, want = resp.get("snippet", {}).get("channelId"), state.get("channel_expected")
     if want and got and got != want:
