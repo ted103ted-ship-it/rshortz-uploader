@@ -31,7 +31,9 @@ CHANNEL_TAGS = ["R-Shortz", "R Shortz", "rshortz", "R-Shortz stories", "animated
 LINE_TAGS = {  # commonly searched phrases for each kind of story
     "process": ["reddit stories", "aita", "am i the jerk", "reddit storytime", "family drama", "relationship drama"],
     "glitch": ["glitch in the matrix", "creepy stories", "scary stories", "unexplained", "paranormal", "true scary stories"],
+    "thisorthat": ["this or that", "life lessons", "motivation", "mindset", "self improvement", "3d animation"],
 }
+LINE_NAME_TAG = {"glitch": "glitch files", "process": "aita stories", "thisorthat": "this or that shorts"}
 SPACED = {  # joined hashtags -> the way people type them in search
     "redditstories": "reddit stories", "glitchinthematrix": "glitch in the matrix", "scarystories": "scary stories",
     "timeslip": "time slip", "timeloop": "time loop", "familydrama": "family drama", "motherinlaw": "mother in law",
@@ -39,6 +41,9 @@ SPACED = {  # joined hashtags -> the way people type them in search
     "moneydrama": "money drama", "giftideas": "gift ideas", "dormlife": "dorm life", "movingout": "moving out",
     "moveout": "moving out", "glitchfiles": "glitch files", "blendedfamily": "blended family",
     "animatedstory": "animated story", "blockyanimation": "blocky animation", "childfree": "child free",
+    "3danimation": "3d animation", "silentstory": "silent story", "lifelessons": "life lessons",
+    "selfbelief": "self belief", "selfdoubt": "self doubt", "growthmindset": "growth mindset",
+    "personalfinance": "personal finance", "mentalhealth": "mental health", "noexcuses": "no excuses",
 }
 GENERIC = {"r-shortz", "r-shortz3", "rshortz", "shorts", "fyp", "storytime", "animation", "blockycartoon",
            "storytimeanimated", "youtubeshorts"}
@@ -58,7 +63,7 @@ def build_tags(ep, line):
         if t in GENERIC:
             continue
         topic.append(SPACED.get(t, t))
-    wanted = topic + LINE_TAGS.get(line, []) + ["glitch files" if line == "glitch" else "aita stories"]
+    wanted = topic + LINE_TAGS.get(line, []) + ([LINE_NAME_TAG[line]] if line in LINE_NAME_TAG else [])
     out, seen = [], set()
     budget = 480 - sum(tag_cost(t) + 1 for t in CHANNEL_TAGS)  # channel tags always fit
     for t in wanted:
