@@ -239,9 +239,22 @@ def main():
         return
     mix = state.get("mix")
     if mix and per_run_now(now_utc()) == 1:  # standing mix, e.g. {"process": 4, "glitch": 2, "thisorthat": 1}
+        pools = {name: list(all_waiting.get(name, [])) for name, _ in QUEUES}
         picks = []
         for name, _ in QUEUES:
-            picks += all_waiting.get(name, [])[:int(mix.get(name, 0))]
+            n = int(mix.get(name, 0))
+            picks += pools[name][:n]
+            pools[name] = pools[name][n:]
+        others = mix.get("other_lines", [])
+        for _ in range(int(mix.get("other", 0))):  # shared slot, lines take turns; a story fills in when all are empty
+            turn = int(state.get("other_turn", 0))
+            order = others[turn % len(others):] + others[:turn % len(others)] if others else []
+            chosen = next((o for o in order if pools.get(o)), None)
+            if chosen:
+                picks.append(pools[chosen].pop(0))
+                state["other_turn"] = others.index(chosen) + 1
+            elif pools.get(mix.get("fill", "process")):
+                picks.append(pools[mix.get("fill", "process")].pop(0))
         lines = [(ep.get("_line", ""), ep) for ep in picks]
     lines = lines[:left_today]
     per_run = per_run_now(now_utc())
@@ -369,14 +382,20 @@ _recent = None
 
 
 def recent_titles(youtube):
-    """Titles of the channel's latest 50 uploads, if the sign-in can read them; else None."""
+    """Titles of every upload on the channel, if the sign-in can read them; else empty."""
     global _recent
     if _recent is None:
         try:
             ch = youtube.channels().list(part="contentDetails", mine=True).execute()["items"][0]
             pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-            items = youtube.playlistItems().list(part="snippet", playlistId=pl, maxResults=50).execute().get("items", [])
-            _recent = {i["snippet"]["title"]: i["snippet"]["resourceId"]["videoId"] for i in items}
+            _recent, token = {}, None
+            for _ in range(40):  # every upload on the channel, 50 a page
+                resp = youtube.playlistItems().list(part="snippet", playlistId=pl, maxResults=50, pageToken=token).execute()
+                for i in resp.get("items", []):
+                    _recent.setdefault(i["snippet"]["title"], i["snippet"]["resourceId"]["videoId"])
+                token = resp.get("nextPageToken")
+                if not token:
+                    break
         except Exception:
             _recent = {}
     return _recent
