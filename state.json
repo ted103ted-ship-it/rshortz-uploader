@@ -134,7 +134,7 @@
   "process": 3,
   "stickman": 1
  },
- "other_turn": 2,
+ "other_turn": 1,
  "paused": false,
  "paused_until": "2026-12-19T08:00:00Z",
  "posted": {
@@ -249,6 +249,18 @@
   "ep127": {
    "at": "2026-12-24T18:38:35Z",
    "id": "sPSNWIcKYAU"
+  },
+  "ep128": {
+   "at": "2026-12-24T23:25:01Z",
+   "id": "jFYXullhzhU"
+  },
+  "ep129": {
+   "at": "2026-12-24T23:25:04Z",
+   "id": "9F-v6KiMO2Y"
+  },
+  "ep130": {
+   "at": "2026-12-24T23:25:07Z",
+   "id": "pdo_ef3vAPM"
   },
   "ep21": {
    "id": "before-switch"
@@ -777,6 +789,10 @@
    "at": "2026-12-24T11:51:26Z",
    "id": "l_I6YXTESq8"
   },
+  "glitch-ep68": {
+   "at": "2026-12-24T23:25:15Z",
+   "id": "g1M9vhzwaS4"
+  },
   "glitch-ep7": {
    "at": "2026-12-18T23:30:18Z",
    "id": "P2Kliv5XFww"
@@ -788,6 +804,10 @@
   "glitch-ep9": {
    "at": "2026-12-19T01:51:59Z",
    "id": "kJaMp9F2j-E"
+  },
+  "stick-taekwondo_vs_resentment": {
+   "at": "2026-12-24T23:25:11Z",
+   "id": "no-6j0GCFeM"
   },
   "stick-wing_chun_vs_greed": {
    "at": "2026-12-24T18:38:37Z",
