@@ -1,7 +1,7 @@
 {
  "burst_last": "2026-12-19T05:14:57Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
- "channel_seen": "unknown (sign-in can only upload)",
+ "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
   "ep46": {
    "id": "before-switch"
@@ -273,6 +273,18 @@
   "ep133": {
    "at": "2026-12-25T03:20:11Z",
    "id": "1sEdDHy8eak"
+  },
+  "ep134": {
+   "at": "2026-12-25T17:37:30Z",
+   "id": "PEGLBHtfWy4"
+  },
+  "ep135": {
+   "at": "2026-12-25T17:37:31Z",
+   "id": "c2qFVlK66TI"
+  },
+  "ep136": {
+   "at": "2026-12-25T17:37:34Z",
+   "id": "cm9otLqe8So"
   },
   "ep21": {
    "id": "before-switch"
@@ -821,6 +833,10 @@
    "at": "2026-12-25T03:20:13Z",
    "id": "LujDozziNxQ"
   },
+  "stick-kickboxing_vs_revenge": {
+   "at": "2026-12-25T17:37:35Z",
+   "id": "6nUY4aFEeio"
+  },
   "stick-taekwondo_vs_resentment": {
    "at": "2026-12-24T23:25:11Z",
    "id": "no-6j0GCFeM"
@@ -836,6 +852,10 @@
   "tot-consistent-vs-motivated": {
    "at": "2026-12-25T03:20:14Z",
    "id": "M1ove6pOzzk"
+  },
+  "tot-organized-vs-rushed": {
+   "at": "2026-12-25T17:37:37Z",
+   "id": "aILniTtFW4g"
   }
  },
  "quiet_hours": [
