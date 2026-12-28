@@ -402,6 +402,18 @@
    "at": "2026-12-28T04:01:58Z",
    "id": "AlpnPv0nU5s"
   },
+  "ep166": {
+   "at": "2026-12-28T05:01:42Z",
+   "id": "QtMr53N277Q"
+  },
+  "ep167": {
+   "at": "2026-12-28T05:01:45Z",
+   "id": "jHMZUoS6lcM"
+  },
+  "ep168": {
+   "at": "2026-12-28T05:01:47Z",
+   "id": "vFe2mNvaFH0"
+  },
   "ep21": {
    "id": "before-switch"
   },
@@ -957,6 +969,10 @@
    "at": "2026-12-28T03:08:50Z",
    "id": "2zpaMsqAILo"
   },
+  "stick-capoeira_vs_panic": {
+   "at": "2026-12-28T05:01:51Z",
+   "id": "XixuvlHF24c"
+  },
   "stick-capoeira_vs_shame": {
    "at": "2026-12-26T09:42:10Z",
    "id": "KmRYhJkq9F8"
@@ -1004,6 +1020,10 @@
   "tot-adaptable-vs-stubborn": {
    "at": "2026-12-26T16:13:41Z",
    "id": "wFXTGHLHjs0"
+  },
+  "tot-brave-vs-fearful": {
+   "at": "2026-12-28T05:01:53Z",
+   "id": "tZ8wENOVBKk"
   },
   "tot-calm-vs-anxious": {
    "at": "2026-12-24T18:38:39Z",
