@@ -426,6 +426,18 @@
    "at": "2026-12-28T06:01:29Z",
    "id": "6Abkp72h3ME"
   },
+  "ep172": {
+   "at": "2026-12-28T07:01:20Z",
+   "id": "xZ12wPwBBNY"
+  },
+  "ep173": {
+   "at": "2026-12-28T07:01:22Z",
+   "id": "2RP9U-_UNsI"
+  },
+  "ep174": {
+   "at": "2026-12-28T07:01:23Z",
+   "id": "Udegw8KzBcE"
+  },
   "ep21": {
    "id": "before-switch"
   },
@@ -1021,6 +1033,10 @@
    "at": "2026-12-28T06:01:31Z",
    "id": "efPWeRppj_k"
   },
+  "stick-taekwondo_vs_jealousy": {
+   "at": "2026-12-28T07:01:25Z",
+   "id": "6zFrZs51TzE"
+  },
   "stick-taekwondo_vs_resentment": {
    "at": "2026-12-24T23:25:11Z",
    "id": "no-6j0GCFeM"
@@ -1092,6 +1108,10 @@
   "tot-saver-vs-spender": {
    "at": "2026-12-26T02:52:56Z",
    "id": "P1j008meHlQ"
+  },
+  "tot-teachable-vs-know-it-all": {
+   "at": "2026-12-28T07:01:27Z",
+   "id": "jXPP6Qye_zQ"
   }
  },
  "quiet_hours": [
