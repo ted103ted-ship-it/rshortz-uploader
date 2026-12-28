@@ -1,7 +1,7 @@
 {
  "burst_last": "2026-12-19T05:14:57Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
- "channel_seen": "unknown (sign-in can only upload)",
+ "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
   "ep46": {
    "id": "before-switch"
@@ -461,6 +461,18 @@
   "ep180": {
    "at": "2026-12-28T09:01:29Z",
    "id": "d_1v2UfCYaI"
+  },
+  "ep181": {
+   "at": "2026-12-28T16:01:21Z",
+   "id": "A2i82cc1ctg"
+  },
+  "ep182": {
+   "at": "2026-12-28T16:01:22Z",
+   "id": "MFgzPuBpc3U"
+  },
+  "ep183": {
+   "at": "2026-12-28T16:01:24Z",
+   "id": "jvSchoLfCs8"
   },
   "ep21": {
    "id": "before-switch"
@@ -1037,6 +1049,10 @@
    "at": "2026-12-25T03:20:13Z",
    "id": "LujDozziNxQ"
   },
+  "stick-kendo_vs_greed": {
+   "at": "2026-12-28T16:01:25Z",
+   "id": "f4xpugGthVo"
+  },
   "stick-kickboxing_vs_jealousy": {
    "at": "2026-12-26T23:57:28Z",
    "id": "gX_Bi7eeQu4"
@@ -1128,6 +1144,10 @@
   "tot-organized-vs-rushed": {
    "at": "2026-12-25T17:37:37Z",
    "id": "aILniTtFW4g"
+  },
+  "tot-owns-it-vs-blamer": {
+   "at": "2026-12-28T16:01:27Z",
+   "id": "eeQcn1m8itc"
   },
   "tot-patient-vs-impatient": {
    "at": "2026-12-25T22:44:11Z",
