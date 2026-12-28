@@ -443,11 +443,19 @@ def post_one(youtube, ep, state):
     print(f"{key}: downloading {ep['videoUrl']}")
     path = os.path.join(tempfile.gettempdir(), f"{key}.mp4")
     try:
-        with requests.get(ep["videoUrl"], stream=True, timeout=300) as r:
-            r.raise_for_status()
-            with open(path, "wb") as f:
-                for chunk in r.iter_content(1 << 20):
-                    f.write(chunk)
+        for attempt in range(4):  # GitHub's file server sometimes answers 503 for a moment
+            try:
+                with requests.get(ep["videoUrl"], stream=True, timeout=300) as r:
+                    r.raise_for_status()
+                    with open(path, "wb") as f:
+                        for chunk in r.iter_content(1 << 20):
+                            f.write(chunk)
+                break
+            except requests.RequestException as e:
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                if attempt == 3 or status == 404:
+                    raise
+                time.sleep(10 * (attempt + 1))
     except requests.RequestException as e:
         print(f"{key}: couldn't download the video yet ({e}). It stays in line.")
         state["last_error"] = {"key": key, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "what": f"download: {type(e).__name__}"}
