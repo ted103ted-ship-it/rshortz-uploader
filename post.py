@@ -247,7 +247,7 @@ def main():
         return
     if in_burst(now_utc()):
         return burst(youtube, all_waiting, state)
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":  # two timers an hour; only one batch per clock hour
+    if os.environ.get("FORCE_POST") != "true":  # timers and the self-started hourly runs: only one batch per clock hour
         hour = now_utc().strftime("%Y-%m-%dT%H")
         if any(v.get("at", "").startswith(hour) and not v.get("found") for v in state["posted"].values()):
             print("Already posted this hour.")

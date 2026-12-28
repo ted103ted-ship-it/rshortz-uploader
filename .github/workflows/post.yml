@@ -2,16 +2,22 @@ name: Post next R-Shortz episode
 on:
   schedule:
     - cron: "2,12,22,32,42,52 * * * *"   # six timers an hour, since GitHub often skips some; only one batch posts per hour
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Post now even if a batch already went out this hour"
+        type: boolean
+        default: false
 permissions:
   contents: write
+  actions: write   # lets each run start the next hour's run
 concurrency:
   group: post
   cancel-in-progress: false
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +31,7 @@ jobs:
         env:
           YOUTUBE_AUTH: ${{ secrets.YOUTUBE_AUTH }}
           AUTH_AS_VARIABLE: ${{ vars.YOUTUBE_AUTH != '' }}
+          FORCE_POST: ${{ inputs.force == true }}
       - name: Save what was posted
         if: always()
         run: |
@@ -44,5 +51,20 @@ jobs:
             git diff --quiet state.json && exit 0
             git commit -qam "Update posting record" && git push -q origin HEAD:main && exit 0
             sleep 5
+          done
+          exit 1
+      - name: Start the next hour's run
+        # GitHub often skips its timers, so each run starts the next one itself, a minute into the next hour.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date -u +%s)
+          wait=$(( ( (now / 3600) + 1 ) * 3600 + 60 - now ))
+          echo "Waiting $wait seconds, then starting the next run."
+          sleep "$wait"
+          for i in 1 2 3; do
+            gh workflow run post.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep 20
           done
           exit 1
