@@ -209,7 +209,18 @@ def main():
     lines, catchup_waiting, all_waiting = [], {}, {}
     catchup = state.get("catchup") or []
     for name, url in QUEUES:
-        r = requests.get(url, timeout=60)
+        r = None
+        for attempt in range(4):  # GitHub's file server sometimes answers 503 for a moment
+            try:
+                r = requests.get(url, timeout=60)
+                if r.status_code < 500:
+                    break
+            except requests.RequestException:
+                r = None
+            time.sleep(5 * (attempt + 1))
+        if r is None or r.status_code >= 500:
+            print(f"{name}: list couldn't be read right now; skipping this line for this run")
+            continue
         if r.status_code == 404:
             print(f"{name}: no list yet")
             continue
