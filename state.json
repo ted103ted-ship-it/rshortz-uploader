@@ -546,6 +546,18 @@
    "at": "2026-12-28T22:01:38Z",
    "id": "GxI1J4rzts4"
   },
+  "ep202": {
+   "at": "2026-12-28T23:01:43Z",
+   "id": "9RMZhLUbgRI"
+  },
+  "ep203": {
+   "at": "2026-12-28T23:01:45Z",
+   "id": "KpXxd4nCoXc"
+  },
+  "ep204": {
+   "at": "2026-12-28T23:01:47Z",
+   "id": "6Py9r_kik3s"
+  },
   "ep21": {
    "id": "before-switch"
   },
@@ -1288,6 +1300,10 @@
   "tot-thinker-vs-forcer": {
    "at": "2026-12-28T21:01:33Z",
    "id": "wJmp-FC5eGY"
+  },
+  "tot-watchful-vs-in-denial": {
+   "at": "2026-12-28T23:01:50Z",
+   "id": "HhdKR6H7vd4"
   }
  },
  "quiet_hours": [
