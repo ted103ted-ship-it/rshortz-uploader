@@ -510,6 +510,18 @@
    "at": "2026-12-28T19:02:21Z",
    "id": "SeTzn8vNclc"
   },
+  "ep193": {
+   "at": "2026-12-28T20:01:22Z",
+   "id": "sxh4-TpjUG4"
+  },
+  "ep194": {
+   "at": "2026-12-28T20:01:24Z",
+   "id": "Jey3bCMAnlc"
+  },
+  "ep195": {
+   "at": "2026-12-28T20:01:26Z",
+   "id": "Yaq4eZMDHwA"
+  },
   "ep21": {
    "id": "before-switch"
   },
@@ -1113,6 +1125,10 @@
    "at": "2026-12-28T04:02:01Z",
    "id": "p0cS7AqdnZs"
   },
+  "stick-kung_fu_vs_envy": {
+   "at": "2026-12-28T20:01:29Z",
+   "id": "MG-nKHCLeMQ"
+  },
   "stick-kung_fu_vs_resentment": {
    "at": "2026-12-26T02:52:54Z",
    "id": "vm52uBRkh5U"
@@ -1216,6 +1232,10 @@
   "tot-prepared-vs-unprepared": {
    "at": "2026-12-26T20:19:27Z",
    "id": "y6tfoMHyWY4"
+  },
+  "tot-present-vs-stuck-in-the-past": {
+   "at": "2026-12-28T20:01:33Z",
+   "id": "YmZLd0Vrh8g"
   },
   "tot-reader-vs-scroller": {
    "at": "2026-12-27T17:58:12Z",
