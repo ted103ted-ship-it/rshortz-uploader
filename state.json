@@ -624,6 +624,18 @@
   "ep22": {
    "id": "before-switch"
   },
+  "ep220": {
+   "at": "2026-12-29T05:01:28Z",
+   "id": "SU7Vf0H1hrU"
+  },
+  "ep221": {
+   "at": "2026-12-29T05:01:29Z",
+   "id": "VH10fJRksDw"
+  },
+  "ep222": {
+   "at": "2026-12-29T05:01:32Z",
+   "id": "pnx-8paB_Ro"
+  },
   "ep24": {
    "id": "before-switch"
   },
@@ -1364,6 +1376,10 @@
   "tot-saver-vs-spender": {
    "at": "2026-12-26T02:52:56Z",
    "id": "P1j008meHlQ"
+  },
+  "tot-self-kind-vs-self-critic": {
+   "at": "2026-12-29T05:01:34Z",
+   "id": "KvcS8QpJHpQ"
   },
   "tot-starter-vs-perfectionist": {
    "at": "2026-12-29T01:01:26Z",
