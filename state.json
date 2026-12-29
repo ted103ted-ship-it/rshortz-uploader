@@ -1,7 +1,7 @@
 {
  "burst_last": "2026-12-19T05:14:57Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
- "channel_seen": "unknown (sign-in can only upload)",
+ "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
   "ep46": {
    "id": "before-switch"
@@ -684,6 +684,18 @@
    "at": "2026-12-29T09:01:25Z",
    "id": "2GbZj9YBIYk"
   },
+  "ep235": {
+   "at": "2026-12-29T16:01:25Z",
+   "id": "NqjbzAddzUw"
+  },
+  "ep236": {
+   "at": "2026-12-29T16:01:29Z",
+   "id": "9H2fQa_csAI"
+  },
+  "ep237": {
+   "at": "2026-12-29T16:01:32Z",
+   "id": "1s8hqBnZAXQ"
+  },
   "ep24": {
    "id": "before-switch"
   },
@@ -1324,6 +1336,10 @@
   "tot-action-taker-vs-excuse-maker": {
    "at": "2026-12-28T17:01:25Z",
    "id": "hs1tgJhS9Rw"
+  },
+  "tot-active-vs-sedentary": {
+   "at": "2026-12-29T16:01:34Z",
+   "id": "Uyw-8n1eUP8"
   },
   "tot-adaptable-vs-stubborn": {
    "at": "2026-12-26T16:13:41Z",
