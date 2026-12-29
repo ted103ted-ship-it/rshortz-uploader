@@ -762,6 +762,18 @@
    "at": "2026-12-29T21:01:33Z",
    "id": "f3n617wM-D8"
   },
+  "ep253": {
+   "at": "2026-12-29T22:01:23Z",
+   "id": "rYVIUjDOHME"
+  },
+  "ep254": {
+   "at": "2026-12-29T22:01:26Z",
+   "id": "4ZcYTV2umok"
+  },
+  "ep255": {
+   "at": "2026-12-29T22:01:28Z",
+   "id": "5Yt6OOhUeBA"
+  },
   "ep26": {
    "id": "before-switch"
   },
@@ -1524,6 +1536,10 @@
   "tot-resilient-vs-quitter": {
    "at": "2026-12-26T23:57:29Z",
    "id": "Rjh6m5Fokes"
+  },
+  "tot-resourceful-vs-helpless": {
+   "at": "2026-12-29T22:01:31Z",
+   "id": "xaMtZO9bz0k"
   },
   "tot-rested-vs-night-owl": {
    "at": "2026-12-29T19:01:29Z",
