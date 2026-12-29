@@ -585,6 +585,18 @@
    "at": "2026-12-29T01:01:24Z",
    "id": "L_cx8EX25Ow"
   },
+  "ep211": {
+   "at": "2026-12-29T02:02:00Z",
+   "id": "Dz-qfzKmPIY"
+  },
+  "ep212": {
+   "at": "2026-12-29T02:02:03Z",
+   "id": "B8wFo6lcemo"
+  },
+  "ep213": {
+   "at": "2026-12-29T02:03:06Z",
+   "id": "y_8pvZGL83A"
+  },
   "ep22": {
    "id": "before-switch"
   },
@@ -1284,6 +1296,10 @@
   "tot-kind-vs-harsh": {
    "at": "2026-12-28T08:01:33Z",
    "id": "NQAyMTIH_78"
+  },
+  "tot-open-vs-guarded": {
+   "at": "2026-12-29T02:03:18Z",
+   "id": "nr7y7yDrx8c"
   },
   "tot-organized-vs-rushed": {
    "at": "2026-12-25T17:37:37Z",
