@@ -672,6 +672,18 @@
    "at": "2026-12-29T08:01:25Z",
    "id": "HmUvZY_TlGE"
   },
+  "ep232": {
+   "at": "2026-12-29T09:01:21Z",
+   "id": "q8kt9pIQfMU"
+  },
+  "ep233": {
+   "at": "2026-12-29T09:01:23Z",
+   "id": "Vul42EquTVs"
+  },
+  "ep234": {
+   "at": "2026-12-29T09:01:25Z",
+   "id": "2GbZj9YBIYk"
+  },
   "ep24": {
    "id": "before-switch"
   },
@@ -1364,6 +1376,10 @@
   "tot-generous-vs-selfish": {
    "at": "2026-12-28T09:01:34Z",
    "id": "gwphF13OFFc"
+  },
+  "tot-goal-setter-vs-drifter": {
+   "at": "2026-12-29T09:02:29Z",
+   "id": "3FNPEsyb0Ts"
   },
   "tot-grateful-vs-envious": {
    "at": "2026-12-28T02:01:21Z",
