@@ -711,6 +711,18 @@
    "at": "2026-12-29T17:01:35Z",
    "id": "Q0-5wRRKCWQ"
   },
+  "ep241": {
+   "at": "2026-12-29T18:01:40Z",
+   "id": "BdmdpTjTrx0"
+  },
+  "ep242": {
+   "at": "2026-12-29T18:01:42Z",
+   "id": "jEd3GVJewN0"
+  },
+  "ep243": {
+   "at": "2026-12-29T18:01:45Z",
+   "id": "AP5TQcarEPk"
+  },
   "ep25": {
    "id": "before-switch"
   },
@@ -1452,6 +1464,10 @@
   "tot-present-vs-stuck-in-the-past": {
    "at": "2026-12-28T20:01:33Z",
    "id": "YmZLd0Vrh8g"
+  },
+  "tot-punctual-vs-late": {
+   "at": "2026-12-29T18:01:47Z",
+   "id": "C-fPO2DkAR4"
   },
   "tot-reader-vs-scroller": {
    "at": "2026-12-27T17:58:12Z",
