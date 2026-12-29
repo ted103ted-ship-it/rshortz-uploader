@@ -750,6 +750,18 @@
   "ep25": {
    "id": "before-switch"
   },
+  "ep250": {
+   "at": "2026-12-29T21:01:28Z",
+   "id": "DM_O0JUHvns"
+  },
+  "ep251": {
+   "at": "2026-12-29T21:01:30Z",
+   "id": "cGNvaBSfN2w"
+  },
+  "ep252": {
+   "at": "2026-12-29T21:01:33Z",
+   "id": "f3n617wM-D8"
+  },
   "ep26": {
    "id": "before-switch"
   },
@@ -1468,6 +1480,10 @@
   "tot-learns-it-vs-repeats-it": {
    "at": "2026-12-29T20:01:50Z",
    "id": "AsYB8vGt4gs"
+  },
+  "tot-open-minded-vs-judgmental": {
+   "at": "2026-12-29T21:01:36Z",
+   "id": "-4LVypNRb_M"
   },
   "tot-open-vs-guarded": {
    "at": "2026-12-29T02:03:18Z",
