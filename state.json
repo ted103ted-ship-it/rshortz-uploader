@@ -636,6 +636,18 @@
    "at": "2026-12-29T05:01:32Z",
    "id": "pnx-8paB_Ro"
   },
+  "ep223": {
+   "at": "2026-12-29T06:01:23Z",
+   "id": "_4uTRdnw8RU"
+  },
+  "ep224": {
+   "at": "2026-12-29T06:01:24Z",
+   "id": "0ZL7Xbo-XyU"
+  },
+  "ep225": {
+   "at": "2026-12-29T06:01:26Z",
+   "id": "ADh7rRK2ZH8"
+  },
   "ep24": {
    "id": "before-switch"
   },
@@ -1300,6 +1312,10 @@
   "tot-consistent-vs-motivated": {
    "at": "2026-12-25T03:20:14Z",
    "id": "M1ove6pOzzk"
+  },
+  "tot-curious-vs-bored": {
+   "at": "2026-12-29T06:01:28Z",
+   "id": "lD2BCxsIDCg"
   },
   "tot-dedicated-vs-cocky": {
    "at": "2026-12-26T09:42:12Z",
