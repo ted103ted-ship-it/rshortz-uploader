@@ -570,8 +570,20 @@
    "at": "2026-12-29T00:02:26Z",
    "id": "_moj-2Bqc78"
   },
+  "ep208": {
+   "at": "2026-12-29T01:01:21Z",
+   "id": "LCV5-RTd-no"
+  },
+  "ep209": {
+   "at": "2026-12-29T01:01:22Z",
+   "id": "7EDrLo2dtbA"
+  },
   "ep21": {
    "id": "before-switch"
+  },
+  "ep210": {
+   "at": "2026-12-29T01:01:24Z",
+   "id": "L_cx8EX25Ow"
   },
   "ep22": {
    "id": "before-switch"
@@ -1308,6 +1320,10 @@
   "tot-saver-vs-spender": {
    "at": "2026-12-26T02:52:56Z",
    "id": "P1j008meHlQ"
+  },
+  "tot-starter-vs-perfectionist": {
+   "at": "2026-12-29T01:01:26Z",
+   "id": "-W56auztaTI"
   },
   "tot-teachable-vs-know-it-all": {
    "at": "2026-12-28T07:01:27Z",
