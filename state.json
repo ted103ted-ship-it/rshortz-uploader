@@ -801,6 +801,18 @@
    "at": "2026-12-30T00:01:24Z",
    "id": "osDV8olreuc"
   },
+  "ep262": {
+   "at": "2026-12-30T01:01:29Z",
+   "id": "dUuzXtaJ8Uk"
+  },
+  "ep263": {
+   "at": "2026-12-30T01:01:32Z",
+   "id": "qWP0goJWCyw"
+  },
+  "ep264": {
+   "at": "2026-12-30T01:01:35Z",
+   "id": "Jhzo775ObGI"
+  },
   "ep27": {
    "id": "before-switch"
   },
@@ -1588,6 +1600,10 @@
   "tot-self-kind-vs-self-critic": {
    "at": "2026-12-29T05:01:34Z",
    "id": "KvcS8QpJHpQ"
+  },
+  "tot-smart-worker-vs-hard-worker": {
+   "at": "2026-12-30T01:01:39Z",
+   "id": "LdEM-zWF2GI"
   },
   "tot-starter-vs-perfectionist": {
    "at": "2026-12-29T01:01:26Z",
