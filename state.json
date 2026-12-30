@@ -825,8 +825,20 @@
    "at": "2026-12-30T02:01:34Z",
    "id": "k_IzAcvLRSM"
   },
+  "ep268": {
+   "at": "2026-12-30T03:01:25Z",
+   "id": "b8_3yTXr6Bo"
+  },
+  "ep269": {
+   "at": "2026-12-30T03:01:28Z",
+   "id": "MnPSYHNf3Kk"
+  },
   "ep27": {
    "id": "before-switch"
+  },
+  "ep270": {
+   "at": "2026-12-30T03:01:29Z",
+   "id": "OXdGynl2pfU"
   },
   "ep28": {
    "id": "before-switch"
@@ -1624,6 +1636,10 @@
   "tot-starter-vs-perfectionist": {
    "at": "2026-12-29T01:01:26Z",
    "id": "-W56auztaTI"
+  },
+  "tot-steady-vs-sprinter": {
+   "at": "2026-12-30T03:01:32Z",
+   "id": "uKxVFLFgYgM"
   },
   "tot-teachable-vs-know-it-all": {
    "at": "2026-12-28T07:01:27Z",
