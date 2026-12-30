@@ -840,6 +840,18 @@
    "at": "2026-12-30T03:01:29Z",
    "id": "OXdGynl2pfU"
   },
+  "ep271": {
+   "at": "2026-12-30T04:01:25Z",
+   "id": "HyBj9BLMRjY"
+  },
+  "ep272": {
+   "at": "2026-12-30T04:01:27Z",
+   "id": "JNR6HKgxYH0"
+  },
+  "ep273": {
+   "at": "2026-12-30T04:01:29Z",
+   "id": "P7NvdZSCZzY"
+  },
   "ep28": {
    "id": "before-switch"
   },
@@ -1508,6 +1520,10 @@
   "tot-curious-vs-bored": {
    "at": "2026-12-29T06:01:28Z",
    "id": "lD2BCxsIDCg"
+  },
+  "tot-decisive-vs-indecisive": {
+   "at": "2026-12-30T04:01:31Z",
+   "id": "JNWcuNXuQwk"
   },
   "tot-dedicated-vs-cocky": {
    "at": "2026-12-26T09:42:12Z",
