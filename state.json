@@ -864,6 +864,18 @@
    "at": "2026-12-30T05:01:27Z",
    "id": "U5nMqeBtmxs"
   },
+  "ep277": {
+   "at": "2026-12-30T06:01:26Z",
+   "id": "_8Y4X3V8ax8"
+  },
+  "ep278": {
+   "at": "2026-12-30T06:01:28Z",
+   "id": "MvzMimldY_A"
+  },
+  "ep279": {
+   "at": "2026-12-30T06:01:30Z",
+   "id": "-uuURGo5MZw"
+  },
   "ep28": {
    "id": "before-switch"
   },
@@ -1592,6 +1604,10 @@
   "tot-learns-it-vs-repeats-it": {
    "at": "2026-12-29T20:01:50Z",
    "id": "AsYB8vGt4gs"
+  },
+  "tot-mindful-vs-wasteful": {
+   "at": "2026-12-30T06:01:32Z",
+   "id": "5NzSiRLX7z0"
   },
   "tot-open-minded-vs-judgmental": {
    "at": "2026-12-29T21:01:36Z",
