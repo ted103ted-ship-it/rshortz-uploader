@@ -786,8 +786,20 @@
    "at": "2026-12-29T23:01:32Z",
    "id": "VaUNoHzJLHU"
   },
+  "ep259": {
+   "at": "2026-12-30T00:01:20Z",
+   "id": "SZphZorgxl0"
+  },
   "ep26": {
    "id": "before-switch"
+  },
+  "ep260": {
+   "at": "2026-12-30T00:01:22Z",
+   "id": "tmegV5QewpE"
+  },
+  "ep261": {
+   "at": "2026-12-30T00:01:24Z",
+   "id": "osDV8olreuc"
   },
   "ep27": {
    "id": "before-switch"
@@ -1440,6 +1452,10 @@
   "tot-calm-vs-anxious": {
    "at": "2026-12-24T18:38:39Z",
    "id": "CUtQdJoARpM"
+  },
+  "tot-careful-vs-careless": {
+   "at": "2026-12-30T00:01:27Z",
+   "id": "1Y68dBaPDos"
   },
   "tot-confident-vs-self-doubter": {
    "at": "2026-12-28T18:01:40Z",
