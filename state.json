@@ -1,7 +1,7 @@
 {
  "burst_last": "2026-12-19T05:14:57Z",
  "channel_expected": "UCaETUqkF5eRjPsZgYDjEEYg",
- "channel_seen": "unknown (sign-in can only upload)",
+ "channel_seen": "UCaETUqkF5eRjPsZgYDjEEYg",
  "cookie_playz_posts": {
   "ep46": {
    "id": "before-switch"
@@ -1234,6 +1234,22 @@
   "ep362": {
    "at": "2026-12-31T09:01:23Z",
    "id": "5FwvOPq81uE"
+  },
+  "ep363": {
+   "at": "2026-12-31T16:01:40Z",
+   "id": "xEt2vrMjGcs"
+  },
+  "ep364": {
+   "at": "2026-12-31T16:01:41Z",
+   "id": "2PRRvEhyKow"
+  },
+  "ep365": {
+   "at": "2026-12-31T16:01:43Z",
+   "id": "LtoErZiiuKg"
+  },
+  "ep366": {
+   "at": "2026-12-31T16:01:45Z",
+   "id": "AGaKqyrRrp8"
   },
   "ep37": {
    "id": "before-switch"
